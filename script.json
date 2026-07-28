@@ -1,0 +1,42 @@
+const myHeaders = new Headers();
+myHeaders.append("Content-Type", "application/json");
+
+// 1. Cria a variável com a data e hora de AGORA
+// O toISOString() gera algo como: "2023-11-28T14:30:00.000Z"
+const dataAtual = new Date().toISOString(); 
+
+// Se preferir no formato brasileiro (ex: "28/11/2023 14:30:00"), use a linha abaixo (descomente):
+// const dataAtual = new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo" });
+
+// Aqui estamos montando o payload final que será enviado
+const payload = {
+  number: "@contato.numero",
+  nome: "@contato.nome",
+  canal_nome: "@canal.nome",
+  canal_tipo: "@canal.tipo",
+  id_cliente: "@contato.codigo",
+  mensagem_url: "@chat.mensagem.midia.url",
+  chat_data_inicio: "@chat.datahora.inicio",
+  chat_data_fim: "@chat.datahora.fim",
+  mensagem_enviada: "@chat.mensagem.texto",
+  tipo_mensagem: "@chat.mensagem.tipo",
+  mensagem_estruturada: @chat.mensagem.json,
+
+  // 2. Adiciona a data no payload
+  horario_disparo: dataAtual 
+};
+
+// Converte para string
+const raw = JSON.stringify(payload);
+
+const requestOptions = {
+  method: "POST",
+  headers: myHeaders,
+  body: raw,
+  redirect: "follow"
+};
+
+fetch("atualize para url do seu webhook aqui", requestOptions)
+  .then((response) => response.text())
+  .then((result) => console.log(result))
+  .catch((error) => console.error(error));
